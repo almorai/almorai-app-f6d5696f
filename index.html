@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Peluquería</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">💇 PeluApp</h1>
+                <ul class="nav-menu">
+                    <li><button class="nav-btn active" data-section="dashboard">Dashboard</button></li>
+                    <li><button class="nav-btn" data-section="clientes">Clientes</button></li>
+                    <li><button class="nav-btn" data-section="citas">Citas</button></li>
+                    <li><button class="nav-btn" data-section="empleados">Empleados</button></li>
+                    <li><button class="nav-btn" data-section="servicios">Servicios</button></li>
+                    <li><button class="nav-btn" data-section="reportes">Reportes</button></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="container">
+            <!-- Dashboard -->
+            <section id="dashboard" class="section active">
+                <h2>Dashboard</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Clientes Totales</h3>
+                        <p class="metric-value" id="totalClientes">0</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Citas Hoy</h3>
+                        <p class="metric-value" id="citasHoy">0</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Empleados</h3>
+                        <p class="metric-value" id="totalEmpleados">0</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Ingresos Hoy</h3>
+                        <p class="metric-value" id="ingresosHoy">$0</p>
+                    </div>
+                </div>
+                <div class="chart-section">
+                    <h3>Próximas Citas (Hoy)</h3>
+                    <div id="proximasCitas" class="citas-list"></div>
+                </div>
+            </section>
+
+            <!-- Clientes -->
+            <section id="clientes" class="section">
+                <h2>Gestión de Clientes</h2>
+                <div class="form-section">
+                    <h3>Nuevo Cliente</h3>
+                    <form id="clienteForm" class="form">
+                        <input type="text" id="clienteNombre" placeholder="Nombre" required>
+                        <input type="tel" id="clienteTelefono" placeholder="Teléfono" required>
+                        <input type="email" id="clienteEmail" placeholder="Email">
+                        <button type="submit" class="btn btn-primary">Agregar Cliente</button>
+                    </form>
+                </div>
+                <div class="search-section">
+                    <input type="text" id="clienteSearch" placeholder="Buscar cliente..." class="search-input">
+                </div>
+                <div id="clientesList" class="list-container"></div>
+            </section>
+
+            <!-- Citas -->
+            <section id="citas" class="section">
+                <h2>Gestión de Citas</h2>
+                <div class="form-section">
+                    <h3>Nueva Cita</h3>
+                    <form id="citaForm" class="form">
+                        <select id="citaCliente" required>
+                            <option value="">Seleccionar cliente</option>
+                        </select>
+                        <select id="citaServicio" required>
+                            <option value="">Seleccionar servicio</option>
+                        </select>
+                        <select id="citaEmpleado" required>
+                            <option value="">Seleccionar empleado</option>
+                        </select>
+                        <input type="datetime-local" id="citaFecha" required>
+                        <button type="submit" class="btn btn-primary">Agendar Cita</button>
+                    </form>
+                </div>
+                <div id="citasList" class="list-container"></div>
+            </section>
+
+            <!-- Empleados -->
+            <section id="empleados" class="section">
+                <h2>Gestión de Empleados</h2>
+                <div class="form-section">
+                    <h3>Nuevo Empleado</h3>
+                    <form id="empleadoForm" class="form">
+                        <input type="text" id="empleadoNombre" placeholder="Nombre" required>
+                        <input type="tel" id="empleadoTelefono" placeholder="Teléfono" required>
+                        <input type="text" id="empleadoEspecialidad" placeholder="Especialidad" required>
+                        <input type="time" id="empleadoHoraInicio" placeholder="Hora inicio" required>
+                        <input type="time" id="empleadoHoraFin" placeholder="Hora fin" required>
+                        <button type="submit" class="btn btn-primary">Agregar Empleado</button>
+                    </form>
+                </div>
+                <div id="empleadosList" class="list-container"></div>
+            </section>
+
+            <!-- Servicios -->
+            <section id="servicios" class="section">
+                <h2>Catálogo de Servicios</h2>
+                <div class="form-section">
+                    <h3>Nuevo Servicio</h3>
+                    <form id="servicioForm" class="form">
+                        <input type="text" id="servicioNombre" placeholder="Nombre del servicio" required>
+                        <textarea id="servicioDescripcion" placeholder="Descripción" rows="2"></textarea>
+                        <input type="number" id="servicioPrecio" placeholder="Precio" step="0.01" required>
+                        <input type="number" id="servicioDuracion" placeholder="Duración (minutos)" required>
+                        <button type="submit" class="btn btn-primary">Agregar Servicio</button>
+                    </form>
+                </div>
+                <div id="serviciosList" class="list-container"></div>
+            </section>
+
+            <!-- Reportes -->
+            <section id="reportes" class="section">
+                <h2>Reportes</h2>
+                <div class="reportes-grid">
+                    <div class="reporte-card">
+                        <h3>Ingresos Mensuales</h3>
+                        <p class="reporte-value" id="ingresosMensual">$0</p>
+                    </div>
+                    <div class="reporte-card">
+                        <h3>Servicio Más Solicitado</h3>
+                        <p class="reporte-value" id="servicioMasSolicitado">-</p>
+                    </div>
+                    <div class="reporte-card">
+                        <h3>Cliente Frecuente</h3>
+                        <p class="reporte-value" id="clienteFrecuente">-</p>
+                    </div>
+                    <div class="reporte-card">
+                        <h3>Tasa Ocupación Empleados</h3>
+                        <p class="reporte-value" id="ocupacionPromedio">0%</p>
+                    </div>
+                </div>
+                <div class="reporte-section">
+                    <h3>Detalle de Citas por Empleado</h3>
+                    <div id="reporteEmpleados" class="list-container"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
